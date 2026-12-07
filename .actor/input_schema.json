@@ -1,0 +1,116 @@
+{
+  "title": "npm & PyPI Supply Chain Health & OSV Intel Input",
+  "description": "Configure npm and PyPI packages to audit for unified health scoring (0-100), release freshness, npm download velocity, OSV/CVE vulnerabilities, maintainer bus-factor, and SPDX license compliance.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "packages": {
+      "title": "Packages to Audit (Unified List)",
+      "type": "array",
+      "description": "List of npm or PyPI packages to audit. Prefix with 'npm:' or 'pypi:' (e.g., 'npm:lodash@4.17.20', 'pypi:fastapi==0.115.0', 'npm:@modelcontextprotocol/sdk'). Unprefixed names use defaultEcosystem.",
+      "editor": "stringList",
+      "default": [
+        "npm:@modelcontextprotocol/sdk",
+        "npm:express",
+        "pypi:fastapi",
+        "pypi:pydantic"
+      ],
+      "prefill": [
+        "npm:@modelcontextprotocol/sdk",
+        "npm:express",
+        "pypi:fastapi",
+        "pypi:pydantic"
+      ]
+    },
+    "npmPackages": {
+      "title": "Additional npm Packages (Optional)",
+      "type": "array",
+      "description": "Optional list of npm package specs (e.g., 'express', 'lodash@4.17.20', '@scope/pkg').",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "pypiPackages": {
+      "title": "Additional PyPI Packages (Optional)",
+      "type": "array",
+      "description": "Optional list of PyPI package specs (e.g., 'fastapi', 'requests==2.31.0').",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "defaultEcosystem": {
+      "title": "Default Ecosystem for Unprefixed Names",
+      "type": "string",
+      "description": "Ecosystem assumed when a package entry in 'packages' omits 'npm:' or 'pypi:' prefix.",
+      "editor": "select",
+      "enum": [
+        "npm",
+        "pypi"
+      ],
+      "enumTitles": [
+        "npm (registry.npmjs.org)",
+        "PyPI (pypi.org)"
+      ],
+      "default": "npm"
+    },
+    "includeOsv": {
+      "title": "Query OSV Vulnerability Database",
+      "type": "boolean",
+      "description": "Query api.osv.dev/v1/query for known CVE, GHSA, and PYSEC vulnerabilities affecting the analyzed version.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeDownloads": {
+      "title": "Query npm Download Growth Velocity",
+      "type": "boolean",
+      "description": "Query api.npmjs.org/downloads/range/last-month for 7-day, 30-day, and week-over-week download growth metrics (npm packages).",
+      "editor": "checkbox",
+      "default": true
+    },
+    "onlyVulnerable": {
+      "title": "Only Return Vulnerable Packages",
+      "type": "boolean",
+      "description": "When enabled, filters results to packages with at least 1 active OSV/CVE vulnerability on the analyzed version.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort order for audited package results.",
+      "editor": "select",
+      "enum": [
+        "health_asc",
+        "health_desc",
+        "cves_desc",
+        "downloads_desc"
+      ],
+      "enumTitles": [
+        "Riskiest First (Health Score Ascending)",
+        "Healthiest First (Health Score Descending)",
+        "Most Active Vulnerabilities First",
+        "Highest 7d Downloads First"
+      ],
+      "default": "health_asc"
+    },
+    "maxOutputItems": {
+      "title": "Max Output Packages",
+      "type": "integer",
+      "description": "Maximum number of audited package reports to emit to the dataset (1-200).",
+      "editor": "number",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

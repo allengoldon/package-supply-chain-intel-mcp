@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "npm & PyPI Supply Chain Health & OSV Intel Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "Package Supply Chain Health Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/PACKAGE_HEALTH_BRIEF.md"
+    },
+    "packages": {
+      "type": "string",
+      "title": "Audited Package Reports Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

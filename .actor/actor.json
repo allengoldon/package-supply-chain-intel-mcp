@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "package-supply-chain-intel-mcp",
+  "title": "npm & PyPI Supply Chain Health, Download Growth & OSV CVE Intel MCP",
+  "description": "Audit npm and PyPI open-source dependencies for unified package health score (0-100), release freshness, 7d/30d download velocity, OSV/CVE vulnerabilities, maintainer bus-factor, and SPDX license compliance via official public APIs and MCP Server.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

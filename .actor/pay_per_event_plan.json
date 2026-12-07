@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a Package Supply Chain Health & OSV Intel run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "registry-api-query",
+      "title": "Official Registry / OSV API Call",
+      "description": "Charged per official public API request to registry.npmjs.org, api.npmjs.org, pypi.org, or api.osv.dev.",
+      "priceUsd": 0.003,
+      "priceMicroUsd": 3000
+    },
+    {
+      "eventName": "package-health-audited",
+      "title": "Audited Package Supply Chain Report Emitted",
+      "description": "Charged per scored, vulnerability-checked, license-classified package report emitted to output.",
+      "priceUsd": 0.01,
+      "priceMicroUsd": 10000
+    }
+  ]
+}
