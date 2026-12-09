@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "package-supply-chain-intel-mcp"
+version = "0.1.0"
+description = "npm and PyPI supply chain health, download velocity, SPDX license, and OSV.dev CVE vulnerability auditor CLI and JSON-RPC 2.0 MCP server."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "DevPulse Labs"}]
+keywords = ["mcp", "model-context-protocol", "npm", "pypi", "osv", "supply-chain", "devsecops", "apify"]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<5.0.0"]
+
+[project.urls]
+Homepage = "https://apify.com/devpulse_labs/package-supply-chain-intel-mcp"
+Repository = "https://github.com/allengoldon/package-supply-chain-intel-mcp"
+
+[project.scripts]
+package-supply-chain-intel-mcp = "src.main:main"
+package-supply-chain-intel-mcp-server = "src.mcp_server:run_mcp_stdio"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
