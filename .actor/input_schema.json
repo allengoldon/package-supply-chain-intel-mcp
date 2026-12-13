@@ -16,6 +16,7 @@
         "pypi:pydantic"
       ],
       "prefill": [
+        "npm:lodash@4.17.20",
         "npm:@modelcontextprotocol/sdk",
         "npm:express",
         "pypi:fastapi",
@@ -51,7 +52,8 @@
         "npm (registry.npmjs.org)",
         "PyPI (pypi.org)"
       ],
-      "default": "npm"
+      "default": "npm",
+      "prefill": "npm"
     },
     "includeOsv": {
       "title": "Query OSV Vulnerability Database",
@@ -91,7 +93,8 @@
         "Most Active Vulnerabilities First",
         "Highest 7d Downloads First"
       ],
-      "default": "health_asc"
+      "default": "health_asc",
+      "prefill": "health_asc"
     },
     "maxOutputItems": {
       "title": "Max Output Packages",

@@ -1,10 +1,53 @@
 # npm & PyPI Supply Chain Health, Download Growth & OSV CVE Intel MCP
 
-**Quick Try (Zero-Clone):** `uvx --from git+https://github.com/allengoldon/package-supply-chain-intel-mcp package-supply-chain-intel-mcp --mcp` *(run `--help` for CLI flags, or `pip install git+https://github.com/allengoldon/package-supply-chain-intel-mcp`)*
-
 Audit open-source **npm** and **PyPI** dependencies for supply-chain risk using **100% official, free, unauthenticated public JSON APIs** — packaged as an **Apify Store Actor (Pay-Per-Event)**, standalone Python CLI, and **Model Context Protocol (MCP)** stdio server.
 
+> **Run 24×7 Hosted or Upgrade Your DevSecOps Compliance Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/package-supply-chain-intel-mcp`)](https://apify.com/devpulse_labs/package-supply-chain-intel-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/package-supply-chain-intel-mcp) · [GitHub Source](https://github.com/allengoldon/package-supply-chain-intel-mcp)
+> - **Need Audit-Ready White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack?** → [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Action)**](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)
+
 Built for **DevSecOps / AppSec teams, platform engineering, license compliance reviewers, due-diligence auditors, and AI coding agents** that need deterministic 0–100 package health scores, active CVE intelligence, npm download velocity, and maintainer bus-factor metrics without API keys or brittle scraping.
+
+---
+
+## Live Sample Output (Real Engine JSON + `PACKAGE_HEALTH_BRIEF.md`)
+
+Running `package-supply-chain-intel-mcp` flags vulnerable pinned versions, maintainer bus-factor exposure, license compliance, and 7-day download momentum in one call:
+
+```json
+{
+  "ecosystem": "npm",
+  "package_name": "lodash",
+  "analyzed_version": "4.17.20",
+  "latest_version": "4.17.21",
+  "is_outdated": true,
+  "health_score": 33.0,
+  "health_grade": "D",
+  "health_status": "high_risk",
+  "risk_flags": [
+    "CRITICAL_VULNERABILITY",
+    "ACTIVE_OSV_VULNERABILITIES",
+    "KNOWN_CVES",
+    "OUTDATED_PINNED_VERSION",
+    "SINGLE_MAINTAINER_BUS_FACTOR"
+  ],
+  "active_vuln_count": 2,
+  "cve_ids": ["CVE-2021-23337", "CVE-2020-28500"],
+  "osv_ids": ["GHSA-35jh-r3h4-6jhm", "GHSA-29mw-wpgm-hmr9"],
+  "maintainers_count": 1,
+  "license_spdx": "MIT",
+  "license_compliance_status": "approved_permissive"
+}
+```
+
+Sample `PACKAGE_HEALTH_BRIEF.md` Health & CVE Matrix:
+
+| Ecosystem | Package | Version | Score | Grade | Active Vulns (CVEs) | Age | 7d Downloads (WoW) | Maintainers | License |
+| --- | --- | --- | ---: | :---: | ---: | ---: | --- | ---: | --- |
+| `npm` | [lodash](https://www.npmjs.com/package/lodash) | `4.17.20 (latest: 4.17.21)` | 33.0 | `D` | 2 (2 CVE) | 2116d | 2.10M (-40.0%) | 1 | `MIT` |
+| `PyPI` | [fastapi](https://pypi.org/project/fastapi/) | `0.165.2` | 97.0 | `A` | 0 (0 CVE) | 2d | n/a (PyPI API) | 2 | `MIT` |
 
 ---
 
@@ -126,12 +169,12 @@ python3 -B -m unittest discover -s tests -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Audit-Ready Compliance Reports, CI/CD PR Gates & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/package-supply-chain-intel-mcp`)](https://apify.com/devpulse_labs/package-supply-chain-intel-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/package-supply-chain-intel-mcp`](https://mcp.apify.com/?actors=devpulse_labs/package-supply-chain-intel-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+Ready to turn npm & PyPI supply-chain CVE scans into customer security deliverables, SOC 2 evidence, and automated pull-request gates?
+
+- **One-Click Audit-Grade White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack:** Grab the [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) — bundles offline `package.json`/`requirements.txt`/`Dockerfile` scanners, printable White-Label HTML/PDF security dossiers, a 40-question SOC 2 / KYB answer bank, and Apify MCP bridge scripts.
+- **Full 10-in-1 Engineering & Security Toolkit (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) for complete source code across DevSecOps, AI GEO/SEO, OpsGuard n8n/Make automation packs, and MCP server templates.
+- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI, security header, secret/SSRF, and release readiness checks on every PR with [**DevPulse AI-Ready PR Gate**](https://github.com/allengoldon/devpulse-ai-ready-pr-gate) (`uses: allengoldon/devpulse-ai-ready-pr-gate@v1`).
+- **24×7 Hosted Cloud MCP Monitoring (Pay-Per-Event):** Run zero-config scheduled dependency audits on [Apify Store (`devpulse_labs/package-supply-chain-intel-mcp`)](https://apify.com/devpulse_labs/package-supply-chain-intel-mcp) or connect Claude Desktop, Cursor, and Windsurf to [`https://mcp.apify.com/?actors=devpulse_labs/package-supply-chain-intel-mcp`](https://mcp.apify.com/?actors=devpulse_labs/package-supply-chain-intel-mcp).
+- **Build Your Own Hardened MCP Servers:** [**MCP Production Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates with DNS-pinned SSRF defense and PPE budget circuit breakers.

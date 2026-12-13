@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "npm & PyPI OSV CVE Supply Chain Auditor MCP",
+  "seoDescription": "Zero-config npm and PyPI dependency auditor MCP. Detects OSV CVEs, maintainer bus-factor risk, SPDX licenses, and 7d download momentum with no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "DEVELOPER_TOOLS",
+    "OPEN_SOURCE",
+    "AI"
+  ],
+  "readme": "../README.md"
 }
