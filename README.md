@@ -1,5 +1,7 @@
 # npm & PyPI Supply Chain Health, Download Growth & OSV CVE Intel MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-package-supply-chain-intel-mcp-7bb404cc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-package-supply-chain-intel-mcp-7bb404cc)
+
 Audit open-source **npm** and **PyPI** dependencies for supply-chain risk using **100% official, free, unauthenticated public JSON APIs** — packaged as an **Apify Store Actor (Pay-Per-Event)**, standalone Python CLI, and **Model Context Protocol (MCP)** stdio server.
 
 > **Run 24×7 Hosted or Upgrade Your DevSecOps Compliance Workflow:**
