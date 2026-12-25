@@ -1,27 +1,54 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "package-supply-chain-intel-mcp"
 version = "0.1.0"
-description = "npm and PyPI supply chain health, download velocity, SPDX license, and OSV.dev CVE vulnerability auditor CLI and JSON-RPC 2.0 MCP server."
+description = "Zero-config npm & PyPI Package Supply Chain Health, Download Velocity, Bus-Factor & Google OSV CVE Auditor MCP with 0-100 scoring and PACKAGE_HEALTH_BRIEF.md generation."
 readme = "README.md"
 requires-python = ">=3.9"
-authors = [{name = "DevPulse Labs"}]
-keywords = ["mcp", "model-context-protocol", "npm", "pypi", "osv", "supply-chain", "devsecops", "apify"]
+license = {text = "MIT"}
+authors = [
+  {name = "DevPulse Labs"}
+]
+keywords = [
+  "npm",
+  "pypi",
+  "osv",
+  "cve",
+  "supply-chain-security",
+  "sbom",
+  "devsecops",
+  "spdx",
+  "mcp",
+  "apify"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security"
+]
 dependencies = []
 
 [project.optional-dependencies]
 apify = ["apify>=2.0.0,<5.0.0"]
 
 [project.urls]
-Homepage = "https://apify.com/devpulse_labs/package-supply-chain-intel-mcp"
+Homepage = "https://github.com/allengoldon/package-supply-chain-intel-mcp"
 Repository = "https://github.com/allengoldon/package-supply-chain-intel-mcp"
+Issues = "https://github.com/allengoldon/package-supply-chain-intel-mcp/issues"
+Catalog = "https://apify.com/devpulse_labs"
 
 [project.scripts]
 package-supply-chain-intel-mcp = "src.main:main"
-package-supply-chain-intel-mcp-server = "src.mcp_server:run_mcp_stdio"
 
 [tool.setuptools.packages.find]
 where = ["."]
